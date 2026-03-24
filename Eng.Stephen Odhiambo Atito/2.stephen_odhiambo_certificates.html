@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephen Odhiambo – Certificate Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-dark:    #8a6a1a;
+    --gold:         #b8922a;
+    --gold-mid:     #c9a84c;
+    --gold-light:   #e2c97e;
+    --gold-pale:    #f5e9c4;
+    --gold-cream:   #fdf6e3;
+    --gold-white:   #fffdf5;
+    --text-main:    #2c2008;
+    --text-sub:     #5a4415;
+    --text-dim:     #8a7040;
+    --border:       rgba(184,146,42,0.30);
+    --border-strong:rgba(184,146,42,0.55);
+    --shadow-card:  0 8px 36px rgba(140,100,20,0.13), 0 2px 8px rgba(140,100,20,0.08);
+    --shadow-hover: 0 20px 60px rgba(140,100,20,0.22), 0 4px 16px rgba(140,100,20,0.14);
+    --radius:       10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--gold-white);
+    color: var(--text-main);
+    font-family: 'Raleway', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 90% 50% at 50% 0%, rgba(245,233,196,0.7) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, rgba(229,198,120,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 90% 60%, rgba(229,198,120,0.13) 0%, transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(184,146,42,0.025) 80px, rgba(184,146,42,0.025) 81px),
+      repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(184,146,42,0.025) 80px, rgba(184,146,42,0.025) 81px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .top-stripe {
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-mid), var(--gold-light), var(--gold-mid), var(--gold-dark));
+    height: 5px;
+    width: 100%;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 56px 24px 44px;
+    background: linear-gradient(180deg, rgba(253,246,227,0.98) 0%, rgba(255,253,245,0.85) 100%);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .header-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s ease forwards;
+  }
+
+  .ornament-line {
+    flex: 1;
+    max-width: 140px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-mid));
+  }
+  .ornament-line.right { background: linear-gradient(90deg, var(--gold-mid), transparent); }
+
+  .ornament-diamond {
+    width: 10px; height: 10px;
+    background: var(--gold-mid);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.55em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.25s ease forwards;
+  }
+
+  .owner-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(3.2rem, 7vw, 5.8rem);
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.05;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s ease forwards;
+  }
+  .owner-name .first { color: var(--gold-dark); }
+
+  .subtitle {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.42em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 14px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s ease forwards;
+  }
+
+  .header-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+    opacity: 0;
+    animation: fadeIn 0.9s 0.7s ease forwards;
+  }
+  .hr-line { width: 100px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-mid)); }
+  .hr-line.r { background: linear-gradient(90deg, var(--gold-mid), transparent); }
+  .hr-text { font-size: 11px; letter-spacing: 0.4em; color: var(--gold-mid); text-transform: uppercase; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--gold-pale), #f0dfa0, var(--gold-pale));
+    border-bottom: 1px solid var(--border-strong);
+    flex-wrap: wrap;
+  }
+  .stat {
+    flex: 1;
+    min-width: 130px;
+    text-align: center;
+    padding: 20px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  /* ── GRID ── */
+  .grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 30px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 52px 32px 64px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(28px);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.38s cubic-bezier(.22,.68,0,1.2),
+                box-shadow 0.38s ease,
+                border-color 0.3s ease;
+  }
+  .card.visible { animation: cardIn 0.65s ease forwards; }
+  .card:hover {
+    transform: translateY(-8px) scale(1.012);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--gold-mid);
+  }
+
+  .card-top-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+  }
+
+  .card-number {
+    position: absolute;
+    top: 16px; left: 16px;
+    z-index: 5;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: white;
+    border: 1.5px solid var(--gold-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    box-shadow: 0 2px 10px rgba(184,146,42,0.2);
+  }
+
+  .view-hint {
+    position: absolute;
+    top: 16px; right: 16px;
+    z-index: 5;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: rgba(253,246,227,0.96);
+    border: 1px solid var(--border-strong);
+    padding: 5px 12px;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .card:hover .view-hint { opacity: 1; }
+
+  .img-wrap {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background: var(--gold-cream);
+  }
+  .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.55s ease;
+    filter: brightness(0.97) contrast(1.03);
+  }
+  .card:hover .img-wrap img { transform: scale(1.06); }
+  .img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(255,253,245,0.6) 100%);
+    pointer-events: none;
+  }
+
+  /* Card body */
+  .card-body { padding: 22px 24px 26px; }
+
+  .cert-issuer {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.38em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 9px;
+  }
+
+  .cert-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-light), transparent);
+    margin: 14px 0;
+    opacity: 0.7;
+  }
+
+  .cert-meta { display: flex; flex-direction: column; gap: 8px; }
+
+  .meta-row {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    line-height: 1.55;
+  }
+  .meta-label {
+    font-weight: 700;
+    color: var(--text-sub);
+    white-space: nowrap;
+    min-width: 100px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .meta-value {
+    font-weight: 400;
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: var(--gold-pale);
+    border: 1px solid var(--border-strong);
+    padding: 5px 14px;
+    border-radius: 3px;
+  }
+  .tag::before { content: '✦'; font-size: 8px; color: var(--gold-mid); }
+
+  .click-icon {
+    font-size: 20px;
+    color: var(--gold-mid);
+    opacity: 0.55;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .card:hover .click-icon { opacity: 1; transform: scale(1.2); }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    display: none;
+    align-items: center; justify-content: center;
+    background: rgba(253,246,227,0.88);
+    backdrop-filter: blur(12px);
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; animation: fadeIn 0.3s ease; }
+
+  .lb-inner {
+    position: relative;
+    max-width: 92vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border: 2px solid var(--border-strong);
+    border-radius: 8px;
+    box-shadow: 0 30px 90px rgba(140,100,20,0.25);
+  }
+  .lb-close {
+    position: fixed; top: 20px; right: 28px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold-dark);
+    background: white;
+    border: 1.5px solid var(--border-strong);
+    padding: 9px 22px;
+    border-radius: 4px; cursor: pointer; z-index: 201;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 12px rgba(140,100,20,0.15);
+  }
+  .lb-close:hover { background: var(--gold-dark); color: white; }
+
+  .lb-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic;
+    color: var(--text-sub); text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 30px 20px 38px;
+    border-top: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, var(--gold-white), var(--gold-cream));
+  }
+  .footer-ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; margin-bottom: 14px;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.4rem; color: var(--gold-dark); margin-bottom: 6px;
+  }
+  .footer-text {
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 0.38em; color: var(--text-dim); text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; padding: 28px 16px 44px; gap: 22px; }
+    .stat { min-width: 120px; padding: 14px 12px; }
+    .stat-num { font-size: 1.7rem; }
+    .owner-name { font-size: 2.8rem; }
+    .cert-title { font-size: 1.3rem; }
+    .meta-label { min-width: 88px; font-size: 12.5px; }
+    .meta-value { font-size: 13px; }
+  }
+  @media (max-width: 420px) {
+    .meta-row { flex-direction: column; gap: 2px; }
+    .meta-label { min-width: unset; }
+    .owner-name { font-size: 2.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<header>
+  <div class="header-ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-diamond" style="width:6px;height:6px;background:var(--gold-light)"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line right"></div>
+  </div>
+  <p class="eyebrow">Certificate Portfolio</p>
+  <h1 class="owner-name"><span class="first">Eng.Stephen&nbsp;</span>Odhiambo</h1>
+  <p class="subtitle">Qualifications &amp; Professional Accreditations</p>
+  <div class="header-rule">
+    <div class="hr-line"></div>
+    <span class="hr-text">Kenya</span>
+    <div class="hr-line r"></div>
+  </div>
+  <br>
+  <a class="owner-name" href="about.html">GO BACK TO ABOUT PAGE</a>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label">Certificates</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">Institutions</div></div>
+  <div class="stat"><div class="stat-num">NCA</div><div class="stat-label">Accredited</div></div>
+  <div class="stat"><div class="stat-num">BIM</div><div class="stat-label">Certified</div></div>
+</div>
+
+<main class="grid" id="grid"></main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕ &nbsp;Close</button>
+  <div class="lb-inner">
+    <img class="lightbox-img" id="lbImg" src="" alt="">
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-ornament">
+    <div class="ornament-line" style="max-width:80px"></div>
+    <div class="ornament-diamond" style="width:8px;height:8px"></div>
+    <div class="ornament-line right" style="max-width:80px"></div>
+  </div>
+  <p class="footer-name">Stephen Odhiambo</p>
+  <p class="footer-text">Professional Credentials &nbsp;·&nbsp; Building Technology &nbsp;·&nbsp; Kenya</p>
+</footer>
+
+<script>
+  const certs = [
+    {
+      num: 1,
+      img: "/images/1.DIP.png",
+      issuer: "Kenya National Examinations Council",
+      title: "Diploma in Building Technology",
+      meta: [
+        { label: "Programme",     value: "TVET – Technical, Vocational, Entrepreneurship & Training" },
+        { label: "Institution",   value: "Mawego Technical Training Institute" },
+        { label: "Overall Result",value: "PASS (Module III – Credit)" },
+        { label: "Last Exam",     value: "July 2021" }
+      ],
+      tag: "Academic"
+    },
+    {
+      num: 2,
+      img: "/images/2.KSTVET.jpg",
+      issuer: "Kenya School of TVET",
+      title: "CBET Delivery Training – Certificate of Completion",
+      meta: [
+        { label: "Course Type", value: "Continuous Professional Development (CPD)" },
+        { label: "Content",     value: "CBET Delivery Training" },
+        { label: "Duration",    value: "Two Weeks" },
+        { label: "Period",      value: "15 April 2024 – 26 April 2024" }
+      ],
+      tag: "Professional CPD"
+    },
+    {
+      num: 3,
+      img: "/images/3.ARCHICAD_ACREDITATION.jpg",
+      issuer: "Graphisoft Learn",
+      title: "Graphisoft Certified Archicad BIM User",
+      meta: [
+        { label: "Certification", value: "Graphisoft BIM Certificate" },
+        { label: "Level",         value: "BIM User" },
+        { label: "Issued",        value: "September 28, 2025" },
+        { label: "Issued By",     value: "Graphisoft SE, Budapest, Hungary" }
+      ],
+      tag: "BIM Certified"
+    },
+    {
+      num: 4,
+      img: "/images/4.ARCHICAD_29.jpg",
+      issuer: "Graphisoft Learn",
+      title: "Archicad 29 Upgrade Training",
+      meta: [
+        { label: "Type",     value: "Certificate of Completion" },
+        { label: "Platform", value: "Graphisoft Learn Portal (Online)" },
+        { label: "Issued",   value: "September 27, 2025" },
+        { label: "Issuer",   value: "Graphisoft SE, Budapest, Hungary" }
+      ],
+      tag: "Software Training"
+    },
+    {
+      num: 5,
+      img: "/images/5.plp.png",
+      issuer: "Power Learn Project",
+      title: "Software Development – AI for Software Engineering",
+      meta: [
+        { label: "Duration",       value: "16-Week Programme" },
+        { label: "Subjects",       value: "Python, Web Technologies, Databases, Startup Building" },
+        { label: "Specialisation", value: "AI for Software Engineering" },
+        { label: "Partner",        value: "EMURGO Africa" }
+      ],
+      tag: "Software Dev"
+    },
+    {
+      num: 6,
+      img: "/images/6.NCA.png",
+      issuer: "National Construction Authority",
+      title: "NCA Site Supervisor Accreditation",
+      meta: [
+        { label: "Class",          value: "Building Works" },
+        { label: "Responsibility", value: "Site Supervisor" },
+        { label: "Accred. No.",    value: "012/SS/23/1928" },
+        { label: "Valid",          value: "17 Mar 2026 – 1 Apr 2029" }
+      ],
+      tag: "NCA Accredited"
+    }
+  ];
+
+  const grid      = document.getElementById('grid');
+  const lightbox  = document.getElementById('lightbox');
+  const lbImg     = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  const lbClose   = document.getElementById('lbClose');
+
+  certs.forEach((c, i) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.style.animationDelay = `${i * 0.1 + 0.2}s`;
+
+    const metaHtml = c.meta.map(m => `
+      <div class="meta-row">
+        <span class="meta-label">${m.label}:</span>
+        <span class="meta-value">${m.value}</span>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="card-top-bar"></div>
+      <div class="card-number">${c.num}</div>
+      <span class="view-hint">View ↗</span>
+      <div class="img-wrap">
+        <img src="${c.img}" alt="${c.title}" loading="lazy">
+        <div class="img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <p class="cert-issuer">${c.issuer}</p>
+        <h2 class="cert-title">${c.title}</h2>
+        <div class="divider"></div>
+        <div class="cert-meta">${metaHtml}</div>
+        <div class="card-footer">
+          <span class="tag">${c.tag}</span>
+          <span class="click-icon">⊕</span>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      lbImg.src = c.img;
+      lbImg.alt = c.title;
+      lbCaption.textContent = c.title;
+      lightbox.classList.add('open');
+    });
+
+    grid.appendChild(card);
+  });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.card').forEach(c => obs.observe(c));
+
+  lbClose.addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+</script>
+</body>
+</html>
